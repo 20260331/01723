@@ -134,6 +134,12 @@ class TetrisGame {
     document.getElementById('home-btn')?.addEventListener('click', () => {
       window.location.href = 'index.html';
     });
+    document.getElementById('rankings-btn')?.addEventListener('click', () => {
+      if (window.tetrisRankings) window.tetrisRankings.showRankingsModal();
+    });
+    document.getElementById('header-rankings-btn')?.addEventListener('click', () => {
+      if (window.tetrisRankings) window.tetrisRankings.showRankingsModal();
+    });
 
     // 监听窗口大小变化
     window.addEventListener('resize', () => this.handleResize());
@@ -169,7 +175,11 @@ class TetrisGame {
     if (this.isPlaying) {
       this.restart();
     } else {
-      this.start();
+      if (window.tetrisRankings && !window.tetrisRankings.hasUsername()) {
+        window.tetrisRankings.showUsernameModal();
+      } else {
+        this.start();
+      }
     }
   }
 
@@ -471,6 +481,18 @@ class TetrisGame {
     if (this.finalScoreDisplay) {
       this.finalScoreDisplay.textContent = this.score.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     }
+
+    if (window.tetrisRankings) {
+      window.tetrisRankings.addScore(this.score, this.level, this.lines);
+      const userBest = window.tetrisRankings.getUserBestScore();
+      const bestEl = document.getElementById('final-best-score');
+      const bestContainer = document.getElementById('overlay-best');
+      if (bestEl && userBest > 0) {
+        bestEl.textContent = userBest.toLocaleString();
+        if (bestContainer) bestContainer.style.display = 'block';
+      }
+    }
+
     this.showOverlay();
   }
 

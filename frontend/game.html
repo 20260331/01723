@@ -15,6 +15,7 @@
   <header class="game-header">
     <a href="index.html" class="back-btn">← Home</a>
     <div class="game-title">🎮 TETRIS</div>
+    <button class="rankings-icon-btn" id="header-rankings-btn" title="Leaderboard">🏆</button>
   </header>
 
   <!-- Game Container -->
@@ -85,11 +86,17 @@
         <span>SCORE</span>
         <span id="final-score">0</span>
       </div>
+      <div class="overlay-best" id="overlay-best" style="display:none;">
+        <span>YOUR BEST</span>
+        <span id="final-best-score">0</span>
+      </div>
       <button class="overlay-btn" id="restart-btn">PLAY AGAIN</button>
+      <button class="overlay-btn secondary" id="rankings-btn">🏆 RANKINGS</button>
       <button class="overlay-btn secondary" id="home-btn">HOME</button>
     </div>
   </div>
 
+  <script src="js/rank.js"></script>
   <script src="js/tetris.js"></script>
 </body>
 </html>
