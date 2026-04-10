@@ -55,7 +55,8 @@
         </div>
         <button class="ctrl-btn" id="btn-drop">⏬</button>
       </div>
-      <button class="action-btn start-btn" id="start-btn">START</button>
+      <button class="action-btn rank-btn" id="rank-btn">🏆 RANK</button>
+    <button class="action-btn start-btn" id="start-btn">START</button>
       <button class="action-btn pause-btn" id="pause-btn">PAUSE</button>
     </aside>
   </main>
@@ -74,8 +75,27 @@
       <button class="m-btn" id="m-right">▶</button>
       <button class="m-btn" id="m-drop">⏬</button>
     </div>
+    <button class="m-btn m-rank-btn" id="m-rank-btn">🏆</button>
     <button class="m-start-btn" id="m-start-btn">START GAME</button>
   </footer>
+
+  <!-- Username Overlay -->
+  <div class="game-overlay" id="username-overlay">
+    <div class="overlay-box">
+      <div class="overlay-title">ENTER YOUR NAME</div>
+      <input type="text" class="username-input" id="username-input" maxlength="10" placeholder="Your name" autocomplete="off">
+      <button class="overlay-btn" id="username-confirm-btn">CONFIRM</button>
+    </div>
+  </div>
+
+  <!-- Rank Overlay -->
+  <div class="game-overlay" id="rank-overlay">
+    <div class="overlay-box rank-box">
+      <div class="overlay-title">🏆 LEADERBOARD</div>
+      <div class="rank-list" id="rank-list"></div>
+      <button class="overlay-btn" id="rank-close-btn">CLOSE</button>
+    </div>
+  </div>
 
   <!-- Game Over Overlay -->
   <div class="game-overlay" id="game-overlay">
@@ -86,10 +106,12 @@
         <span id="final-score">0</span>
       </div>
       <button class="overlay-btn" id="restart-btn">PLAY AGAIN</button>
+      <button class="overlay-btn secondary" id="gameover-rank-btn">🏆 VIEW RANK</button>
       <button class="overlay-btn secondary" id="home-btn">HOME</button>
     </div>
   </div>
 
+  <script src="js/rank.js"></script>
   <script src="js/tetris.js"></script>
 </body>
 </html>
