@@ -139,6 +139,12 @@
   background: rgba(255,255,255,0.2);
 }
 
+.m-rank-btn {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border: none;
+  font-size: 16px;
+}
+
 .m-start-btn {
   width: 100%;
   padding: 10px;
@@ -222,6 +228,91 @@
 .overlay-btn.secondary {
   background: rgba(255,255,255,0.1);
   border: 2px solid rgba(255,255,255,0.2);
+}
+
+/* ===== Username Input ===== */
+.username-input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 2px solid rgba(255,255,255,0.2);
+  background: rgba(0,0,0,0.3);
+  color: white;
+  font-size: 16px;
+  text-align: center;
+  margin-bottom: 16px;
+  outline: none;
+}
+
+.username-input:focus {
+  border-color: #FF6B9D;
+}
+
+.username-input::placeholder {
+  color: rgba(255,255,255,0.4);
+}
+
+/* ===== Rank Styles ===== */
+.rank-box {
+  min-width: 280px;
+  max-width: 90vw;
+  max-height: 80vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.rank-list {
+  max-height: 50vh;
+  overflow-y: auto;
+  margin-bottom: 16px;
+}
+
+.rank-item {
+  display: grid;
+  grid-template-columns: 40px 1fr 80px 60px;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.05);
+  font-size: 14px;
+}
+
+.rank-item.current-user {
+  background: linear-gradient(90deg, rgba(255,107,157,0.3), rgba(102,126,234,0.3));
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.rank-medal {
+  font-size: 18px;
+  text-align: center;
+}
+
+.rank-name {
+  font-weight: 600;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.rank-score {
+  font-weight: 800;
+  color: #FFE66D;
+  text-align: right;
+}
+
+.rank-meta {
+  font-size: 10px;
+  opacity: 0.6;
+  text-align: right;
+}
+
+.rank-empty {
+  padding: 20px;
+  opacity: 0.5;
+  font-size: 14px;
 }
 
 /* ==========================================
@@ -341,6 +432,12 @@
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
+    margin-bottom: 8px;
+  }
+  
+  .rank-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
   }
   
   .start-btn {

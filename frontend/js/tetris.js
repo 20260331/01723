@@ -131,6 +131,10 @@ class TetrisGame {
     document.getElementById('m-start-btn')?.addEventListener('click', () => this.startOrRestart());
     document.getElementById('pause-btn')?.addEventListener('click', () => this.togglePause());
     document.getElementById('restart-btn')?.addEventListener('click', () => this.restart());
+    document.getElementById('gameover-rank-btn')?.addEventListener('click', () => {
+      this.hideOverlay();
+      window.tetrisRank?.showRankOverlay();
+    });
     document.getElementById('home-btn')?.addEventListener('click', () => {
       window.location.href = 'index.html';
     });
@@ -166,6 +170,10 @@ class TetrisGame {
   }
 
   startOrRestart() {
+    if (!window.tetrisRank?.getUsername()) {
+      window.tetrisRank?.showUsernameOverlay();
+      return;
+    }
     if (this.isPlaying) {
       this.restart();
     } else {
@@ -470,6 +478,10 @@ class TetrisGame {
     cancelAnimationFrame(this.animationId);
     if (this.finalScoreDisplay) {
       this.finalScoreDisplay.textContent = this.score.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+    if (window.tetrisRank) {
+      const username = window.tetrisRank.getUsername();
+      window.tetrisRank.addScore(username, this.score, this.level, this.lines);
     }
     this.showOverlay();
   }
