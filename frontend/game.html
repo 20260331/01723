@@ -15,11 +15,30 @@
   <header class="game-header">
     <a href="index.html" class="back-btn">← Home</a>
     <div class="game-title">🎮 TETRIS</div>
+    <button class="rank-btn" id="show-rank-btn">🏆 RANK</button>
   </header>
 
   <!-- Game Container -->
   <main class="game-container">
-    <!-- Left Panel (Desktop) -->
+    <!-- Username Input Overlay -->
+  <div class="game-overlay active" id="username-overlay">
+    <div class="overlay-box">
+      <div class="overlay-title">ENTER YOUR NAME</div>
+      <input type="text" class="username-input" id="username-input" maxlength="15" placeholder="Your name">
+      <button class="overlay-btn" id="confirm-username-btn">CONFIRM</button>
+    </div>
+  </div>
+
+  <!-- Rank Overlay -->
+  <div class="game-overlay" id="rank-overlay">
+    <div class="overlay-box rank-box">
+      <div class="overlay-title">🏆 LEADERBOARD</div>
+      <div class="rank-list" id="rank-list"></div>
+      <button class="overlay-btn secondary" id="close-rank-btn">CLOSE</button>
+    </div>
+  </div>
+
+  <!-- Left Panel (Desktop) -->
     <aside class="side-panel left-panel">
       <div class="info-box score-box">
         <div class="info-label">SCORE</div>
@@ -86,10 +105,12 @@
         <span id="final-score">0</span>
       </div>
       <button class="overlay-btn" id="restart-btn">PLAY AGAIN</button>
+      <button class="overlay-btn secondary" id="show-rank-gameover-btn">VIEW RANK</button>
       <button class="overlay-btn secondary" id="home-btn">HOME</button>
     </div>
   </div>
 
+  <script src="js/rank.js"></script>
   <script src="js/tetris.js"></script>
 </body>
 </html>

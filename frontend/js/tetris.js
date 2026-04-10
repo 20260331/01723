@@ -471,6 +471,12 @@ class TetrisGame {
     if (this.finalScoreDisplay) {
       this.finalScoreDisplay.textContent = this.score.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     }
+    if (window.rankManager) {
+      const username = window.rankManager.getCurrentUsername();
+      if (username) {
+        window.rankManager.addScore(username, this.score, this.level, this.lines);
+      }
+    }
     this.showOverlay();
   }
 

@@ -42,6 +42,20 @@
   letter-spacing: 2px;
 }
 
+.rank-btn {
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  background: linear-gradient(135deg, #FFE66D, #FFD700);
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
 /* ===== Game Container ===== */
 .game-container {
   flex: 1;
@@ -222,6 +236,100 @@
 .overlay-btn.secondary {
   background: rgba(255,255,255,0.1);
   border: 2px solid rgba(255,255,255,0.2);
+}
+
+.username-input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 2px solid rgba(255,255,255,0.2);
+  background: rgba(0,0,0,0.3);
+  color: white;
+  font-size: 16px;
+  text-align: center;
+  margin-bottom: 16px;
+  outline: none;
+}
+
+.username-input::placeholder {
+  color: rgba(255,255,255,0.4);
+}
+
+.username-input:focus {
+  border-color: #FF6B9D;
+}
+
+#rank-overlay {
+  z-index: 110;
+}
+
+#username-overlay {
+  z-index: 120;
+}
+
+.rank-box {
+  width: 90%;
+  max-width: 400px;
+  max-height: 80vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.rank-list {
+  max-height: 50vh;
+  overflow-y: auto;
+  margin: 16px 0;
+  text-align: left;
+}
+
+.rank-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  gap: 12px;
+}
+
+.rank-item.current-user {
+  background: rgba(255, 107, 157, 0.2);
+  border-radius: 8px;
+  margin: 4px 0;
+}
+
+.rank-medal {
+  width: 30px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.rank-username {
+  flex: 1;
+  font-weight: 600;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rank-score {
+  font-weight: 800;
+  font-size: 16px;
+  color: #FFE66D;
+}
+
+.rank-meta {
+  font-size: 12px;
+  opacity: 0.6;
+  min-width: 50px;
+  text-align: right;
+}
+
+.no-data {
+  padding: 32px 16px;
+  text-align: center;
+  opacity: 0.6;
+  font-size: 14px;
 }
 
 /* ==========================================
